@@ -31,7 +31,7 @@
   document.querySelectorAll('.dish').forEach(btn=>btn.addEventListener('click',()=>prepare(btn.dataset.title)));
   function message(){
     const lines=['Hello The Gourmet Stop,','','I would like to place the following order for collection:','','*Order details*'];
-    cart.forEach(x=>lines.push('• '+x.name,'  '+x.quantity+' × '+rand(x.price)+' = '+rand(x.price*x.quantity)));
+    cart.forEach((x,i)=>{if(i)lines.push('');lines.push('• '+x.name,'  '+x.quantity+' × '+rand(x.price)+' = '+rand(x.price*x.quantity));});
     lines.push('','*Order total:* '+rand(cart.reduce((sum,x)=>sum+x.price*x.quantity,0)),'*Payment:* Upon collection');
     if(time.value.trim())lines.push('*Preferred collection time:* '+time.value.trim());
     if(cart.some(x=>x.milkshake))lines.push('','Please confirm the availability of the selected milkshake flavour.');
