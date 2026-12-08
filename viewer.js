@@ -1,0 +1,5 @@
+
+const viewer=document.getElementById('viewer'),image=document.getElementById('view-image'),title=document.getElementById('viewer-title'),area=document.getElementById('image-area'),zoom=document.getElementById('zoom');let opener;
+function resetZoom(){area.classList.remove('zoomed');area.scrollTop=0;area.scrollLeft=0;zoom.textContent='Zoom in';zoom.setAttribute('aria-pressed','false')}
+document.querySelectorAll('.dish').forEach(button=>button.addEventListener('click',()=>{opener=button;resetZoom();image.src=button.dataset.image;image.alt=button.dataset.title;title.textContent=button.dataset.title;viewer.showModal()}));
+document.getElementById('close').addEventListener('click',()=>viewer.close());zoom.addEventListener('click',()=>{const on=area.classList.toggle('zoomed');zoom.textContent=on?'Zoom out':'Zoom in';zoom.setAttribute('aria-pressed',String(on));if(!on){area.scrollTop=0;area.scrollLeft=0}});viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>{resetZoom();if(opener)opener.focus()});
